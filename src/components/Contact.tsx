@@ -75,7 +75,7 @@ const Contact = () => {
                   Envoyer un e-mail
                 </a>
               </Button>
-              <Button size="lg" variant="outline" onClick={handleCopyEmail} className="border-primary/40 hover:border-primary hover:text-primary">
+              <Button size="lg" variant="outline" onClick={handleCopyEmail} className="border-primary/40 hover:border-primary hover:bg-primary/10 hover:text-primary">
                 {copied ? <Check className="mr-2 h-4 w-4" /> : <Copy className="mr-2 h-4 w-4" />}
                 {copied ? "Copié" : "Copier l'adresse"}
               </Button>

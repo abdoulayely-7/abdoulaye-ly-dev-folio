@@ -94,7 +94,7 @@ const Hero = () => {
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </a>
               </Button>
-              <Button asChild size="lg" variant="outline" className="w-full sm:w-auto border-primary/40 hover:border-primary hover:text-primary">
+              <Button asChild size="lg" variant="outline" className="w-full sm:w-auto border-primary/40 hover:border-primary hover:bg-primary/10 hover:text-primary">
                 <a href="/abdoulaye_ly_fullstack.pdf" target="_blank" rel="noopener noreferrer">
                   <Download className="mr-2 h-4 w-4" />
                   Télécharger mon CV
