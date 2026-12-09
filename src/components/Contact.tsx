@@ -1,196 +1,108 @@
-import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
-import { Mail, Phone, Copy, Check, Send, MessageCircle } from "lucide-react";
+import { motion } from "framer-motion";
+import { useState } from "react";
+import type { LucideIcon } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Linkedin, Mail, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import SectionHeading from "@/components/SectionHeading";
 import portfolioData from "@/data/portfolio.json";
+import { reveal } from "@/lib/motion";
+
+interface ContactLink {
+  label: string;
+  value: string;
+  href: string;
+  icon: LucideIcon;
+  external?: boolean;
+}
 
 const Contact = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
   const { toast } = useToast();
   const [copied, setCopied] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formData, setFormData] = useState({
-    nom: "",
-    email: "",
-    message: "",
-  });
-
   const { personal } = portfolioData;
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(personal.email);
-    setCopied(true);
-    toast({
-      title: "Email copié !",
-      description: "L'adresse email a été copiée dans le presse-papier.",
-    });
-    setTimeout(() => setCopied(false), 2000);
-  };
+  const links: ContactLink[] = [
+    { label: "WhatsApp", value: personal.phone[0], href: personal.WhatsApp, icon: MessageCircle, external: true },
+    { label: "LinkedIn", value: "Abdoulaye Ly", href: personal.linkedin, icon: Linkedin, external: true },
+    ...personal.phone.map((phone) => ({
+      label: "Téléphone",
+      value: phone,
+      href: `tel:${phone.replace(/\s/g, "")}`,
+      icon: Phone,
+    })),
+  ];
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-
+  const handleCopyEmail = async () => {
     try {
-      const response = await fetch('https://portfolio-mailer-0zvf.onrender.com/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          nom: formData.nom,
-          email: formData.email,
-          message: formData.message,
-        }),
-      });
-
-      if (response.ok) {
-        toast({
-          title: "Message envoyé !",
-          description: "Je vous répondrai dans les plus brefs délais.",
-        });
-        setFormData({ nom: "", email: "", message: "" });
-      } else {
-        throw new Error('Erreur lors de l\'envoi');
-      }
-    } catch (error) {
+      await navigator.clipboard.writeText(personal.email);
+      setCopied(true);
+      toast({ title: "E-mail copié", description: personal.email });
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
       toast({
-        title: "Erreur",
-        description: "Une erreur s'est produite lors de l'envoi du message. Veuillez réessayer.",
+        title: "Copie impossible",
+        description: `Écrivez-moi directement à ${personal.email}`,
         variant: "destructive",
       });
-    } finally {
-      setIsSubmitting(false);
     }
   };
 
   return (
-    <section id="contact" className="py-24 px-4 bg-card/30" ref={ref}>
-      <div className="container mx-auto max-w-4xl">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl lg:text-5xl font-bold mb-4">
-            Me{" "}
-            <span className="bg-gradient-primary bg-clip-text text-transparent">
-              contacter
-            </span>
-          </h2>
-          <div className="w-20 h-1 bg-gradient-primary mx-auto rounded-full mb-8" />
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Vous avez un projet en tête ? N'hésitez pas à me contacter. Je suis
-            toujours ouvert aux nouvelles opportunités et collaborations.
-          </p>
-        </motion.div>
+    <section id="contact" className="px-4 py-24">
+      <div className="container mx-auto max-w-6xl">
+        <SectionHeading
+          index="06"
+          label="contact"
+          title="Travaillons ensemble"
+          description="Un poste, un projet ou une collaboration ? Écrivez-moi, je vous réponds rapidement."
+        />
 
-        <div className="max-w-6xl mx-auto">
-          {/* Contact Info */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="grid md:grid-cols-3 gap-6"
-          >
-            <div className="bg-card border border-border rounded-xl p-6 shadow-card ring-2 ring-primary/20">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                  <MessageCircle className="h-6 w-6 text-primary" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="font-semibold mb-1">WhatsApp</h3>
-                  <p className="text-sm text-muted-foreground">Réponse instantanée 24/7</p>
-                </div>
-              </div>
-              <Button
-                asChild
-                className="w-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-elegant"
-              >
-                <a
-                  href={personal.WhatsApp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <MessageCircle className="mr-2 h-4 w-4" />
-                  Ouvrir WhatsApp
-                </a>
-              </Button>
-            </div>
-
-            <div className="bg-card border border-border rounded-xl p-6 shadow-card ring-2 ring-primary/20">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                  <Mail className="h-6 w-6 text-primary" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="font-semibold mb-1">Email</h3>
-                  <p className="text-sm text-muted-foreground">Réponse garantie sous 24h</p>
-                </div>
-              </div>
+        <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
+          <motion.div {...reveal} className="flex flex-col justify-between rounded-xl border border-primary/30 bg-card p-6 shadow-elegant sm:p-8">
+            <div>
+              <p className="font-mono text-sm text-primary">e-mail</p>
               <a
                 href={`mailto:${personal.email}`}
-                className="block text-sm text-primary hover:underline break-all font-medium mb-4"
+                className="mt-2 block break-all text-2xl font-semibold text-foreground hover:text-primary sm:text-3xl"
               >
                 {personal.email}
               </a>
-              <Button
-                onClick={handleCopyEmail}
-                variant="outline"
-                className="w-full border-primary text-primary hover:bg-primary hover:text-primary-foreground"
-              >
-                {copied ? (
-                  <>
-                    <Check className="mr-2 h-4 w-4" />
-                    Copié !
-                  </>
-                ) : (
-                  <>
-                    <Copy className="mr-2 h-4 w-4" />
-                    Copier l'email
-                  </>
-                )}
-              </Button>
             </div>
-
-            <div className="bg-card border border-border rounded-xl p-6 shadow-card ring-2 ring-primary/20">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                  <Phone className="h-6 w-6 text-primary" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="font-semibold mb-1">Téléphone</h3>
-                  <p className="text-sm text-muted-foreground">Appel direct disponible</p>
-                </div>
-              </div>
-              <div className="space-y-2 mb-4">
-                {personal.phone.map((phone) => (
-                  <a
-                    key={phone}
-                    href={`tel:${phone}`}
-                    className="block text-sm text-primary hover:underline font-medium"
-                  >
-                    {phone}
-                  </a>
-                ))}
-              </div>
-              <Button
-                asChild
-                variant="outline"
-                className="w-full border-primary text-primary hover:bg-primary hover:text-primary-foreground"
-              >
-                <a href={`tel:${personal.phone[0]}`}>
-                  <Phone className="mr-2 h-4 w-4" />
-                  Appeler maintenant
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg">
+                <a href={`mailto:${personal.email}`}>
+                  <Mail className="mr-2 h-4 w-4" />
+                  Envoyer un e-mail
                 </a>
+              </Button>
+              <Button size="lg" variant="outline" onClick={handleCopyEmail} className="border-primary/40 hover:border-primary hover:text-primary">
+                {copied ? <Check className="mr-2 h-4 w-4" /> : <Copy className="mr-2 h-4 w-4" />}
+                {copied ? "Copié" : "Copier l'adresse"}
               </Button>
             </div>
           </motion.div>
+
+          <motion.ul {...reveal} transition={{ duration: 0.5, delay: 0.1 }} className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
+            {links.map(({ label, value, href, icon: Icon, external }) => (
+              <li key={`${label}-${value}`}>
+                <a
+                  href={href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
+                  className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-muted/40"
+                >
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-primary">
+                    <Icon className="h-4 w-4" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-mono text-xs text-muted-foreground">{label}</span>
+                    <span className="block truncate text-sm font-medium text-foreground">{value}</span>
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-primary" />
+                </a>
+              </li>
+            ))}
+          </motion.ul>
         </div>
       </div>
     </section>

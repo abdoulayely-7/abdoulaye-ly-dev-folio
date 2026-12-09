@@ -1,150 +1,218 @@
-import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
-import { Github, Filter } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { motion } from "framer-motion";
+import { useState } from "react";
+import { Check, ExternalLink, Github } from "lucide-react";
+import SectionHeading from "@/components/SectionHeading";
 import portfolioData from "@/data/portfolio.json";
+import { reveal } from "@/lib/motion";
+import lynestyImage from "@/assets/projects/lynesty.jpg";
 
-const Projects = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const [filter, setFilter] = useState<string>("all");
+type Project = (typeof portfolioData.projects)[number];
 
-  const projectFilters = [
-    { value: "all", label: "Tous" },
-    { value: "fullstack", label: "Fullstack" },
-    { value: "frontend", label: "Frontend" },
-    { value: "backend", label: "Backend" },
-    { value: "mobile", label: "Mobile" },
-    { value: "devops", label: "DevOps" },
-  ];
+const projectImages: Record<string, string> = {
+  lynesty: lynestyImage,
+};
 
-  const filteredProjects =
-    filter === "all"
-      ? portfolioData.projects
-      : portfolioData.projects.filter((project) =>
-          project.tags.includes(filter)
-        );
+const projectFilters = [
+  { value: "all", label: "Tous" },
+  { value: "fullstack", label: "Fullstack" },
+  { value: "backend", label: "Backend" },
+  { value: "frontend", label: "Frontend" },
+  { value: "mobile", label: "Mobile" },
+  { value: "devops", label: "DevOps" },
+];
+
+const MAX_STACK = 5;
+const MAX_FEATURED_STACK = 12;
+
+const ProjectLinks = ({ project }: { project: Project }) => (
+  <div className="flex flex-wrap items-center gap-4">
+    {project.demo && (
+      <a
+        href={project.demo}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+      >
+        <ExternalLink className="h-4 w-4" />
+        Voir le site
+      </a>
+    )}
+    {project.github && (
+      <a
+        href={project.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary"
+      >
+        <Github className="h-4 w-4" />
+        Code source
+      </a>
+    )}
+  </div>
+);
+
+const StackChip = ({ children }: { children: string }) => (
+  <span className="rounded-md border border-border bg-muted/50 px-2 py-0.5 font-mono text-xs text-muted-foreground">
+    {children}
+  </span>
+);
+
+const FeaturedProject = ({ project }: { project: Project }) => {
+  const image = project.image ? projectImages[project.image] : undefined;
+  const hostname = project.demo ? new URL(project.demo).hostname : "";
 
   return (
-    <section id="projects" className="py-24 px-4" ref={ref}>
-      <div className="container mx-auto max-w-7xl">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+    <motion.article
+      {...reveal}
+      className="mb-10 grid overflow-hidden rounded-2xl border border-primary/30 bg-card shadow-elegant lg:grid-cols-[1.1fr_1fr]"
+    >
+      {image && (
+        <a
+          href={project.demo}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group flex items-center border-b border-border bg-muted/40 p-4 sm:p-6 lg:border-b-0 lg:border-r"
         >
-          <h2 className="text-4xl lg:text-5xl font-bold mb-4">
-            Mes{" "}
-            <span className="bg-gradient-primary bg-clip-text text-transparent">
-              projets
-            </span>
-          </h2>
-          <div className="w-20 h-1 bg-gradient-primary mx-auto rounded-full mb-8" />
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
-            Une sélection de projets sur lesquels j'ai travaillé, démontrant ma
-            polyvalence et mon expertise technique.
-          </p>
-
-          <div className="flex flex-wrap gap-2 justify-center items-center">
-            <Filter className="h-4 w-4 text-muted-foreground" />
-            {projectFilters.map((item) => (
-              <Button
-                key={item.value}
-                onClick={() => setFilter(item.value)}
-                variant={filter === item.value ? "default" : "outline"}
-                size="sm"
-                className={
-                  filter === item.value
-                    ? "bg-primary text-primary-foreground"
-                    : "border-border hover:border-primary"
-                }
-              >
-                {item.label}
-              </Button>
-            ))}
+          <div className="w-full overflow-hidden rounded-lg border border-border bg-background shadow-card">
+            <div className="flex items-center gap-1.5 border-b border-border px-3 py-2">
+              <span className="h-2 w-2 rounded-full bg-muted-foreground/40" />
+              <span className="h-2 w-2 rounded-full bg-muted-foreground/40" />
+              <span className="h-2 w-2 rounded-full bg-muted-foreground/40" />
+              <span className="ml-2 font-mono text-[11px] text-muted-foreground">{hostname}</span>
+            </div>
+            <img
+              src={image}
+              alt={`Page d'accueil de ${project.title}`}
+              loading="lazy"
+              className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+            />
           </div>
-        </motion.div>
+        </a>
+      )}
 
-        <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6 [perspective:1200px]">
-          {filteredProjects.map((project, index) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.1 + index * 0.1 }}
-              whileHover={{
-                y: -10,
-                scale: 1.02,
-                rotateX: 2.5,
-                rotateY: -3,
-                z: 24,
-              }}
-              className="group break-inside-avoid [transform-style:preserve-3d]"
+      <div className="flex flex-col p-6 sm:p-8">
+        <div className="mb-4 flex flex-wrap items-center gap-2 font-mono text-xs">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-primary">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+            En production
+          </span>
+          <span className="text-muted-foreground">Projet personnel · {project.year}</span>
+        </div>
+
+        <h3 className="text-2xl font-bold text-foreground">{project.title}</h3>
+        <p className="mt-3 text-muted-foreground">{project.description}</p>
+
+        {project.highlights && (
+          <ul className="mt-5 space-y-2.5">
+            {project.highlights.map((item) => (
+              <li key={item} className="flex gap-2.5 text-sm text-foreground/90">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div className="mt-6 flex flex-wrap gap-1.5">
+          {project.stack.slice(0, MAX_FEATURED_STACK).map((tech) => (
+            <StackChip key={tech}>{tech}</StackChip>
+          ))}
+          {project.stack.length > MAX_FEATURED_STACK && (
+            <StackChip>{`+${project.stack.length - MAX_FEATURED_STACK}`}</StackChip>
+          )}
+        </div>
+
+        <div className="mt-auto pt-6">
+          <ProjectLinks project={project} />
+        </div>
+      </div>
+    </motion.article>
+  );
+};
+
+const ProjectCard = ({ project }: { project: Project }) => {
+  const visibleStack = project.stack.slice(0, MAX_STACK);
+  const hiddenCount = project.stack.length - visibleStack.length;
+
+  return (
+    <motion.article
+      {...reveal}
+      className="group flex flex-col rounded-xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-elegant"
+    >
+      <div className="mb-4 flex items-center justify-between font-mono text-xs text-muted-foreground">
+        <span>{project.year}</span>
+        <span>{project.tags.join(" · ")}</span>
+      </div>
+
+      <h3 className="text-lg font-semibold text-foreground transition-colors group-hover:text-primary">
+        {project.title}
+      </h3>
+      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+        {project.description}
+      </p>
+
+      <div className="mt-4 flex flex-wrap gap-1.5">
+        {visibleStack.map((tech) => (
+          <StackChip key={tech}>{tech}</StackChip>
+        ))}
+        {hiddenCount > 0 && <StackChip>{`+${hiddenCount}`}</StackChip>}
+      </div>
+
+      <div className="mt-auto pt-5">
+        <ProjectLinks project={project} />
+      </div>
+    </motion.article>
+  );
+};
+
+const Projects = () => {
+  const [filter, setFilter] = useState<string>("all");
+
+  const matchesFilter = (project: Project) => filter === "all" || project.tags.includes(filter);
+  const featured = portfolioData.projects.filter((p) => p.featured && matchesFilter(p));
+  const others = portfolioData.projects.filter((p) => !p.featured && matchesFilter(p));
+
+  return (
+    <section id="projects" className="px-4 py-24">
+      <div className="container mx-auto max-w-6xl">
+        <SectionHeading
+          index="03"
+          label="projets"
+          title="Ce que j'ai construit"
+          description="Un produit en production, des plateformes SaaS et des API, du code à l'infrastructure."
+        />
+
+        <div className="mb-8 flex flex-wrap gap-2">
+          {projectFilters.map((item) => (
+            <button
+              key={item.value}
+              type="button"
+              onClick={() => setFilter(item.value)}
+              aria-pressed={filter === item.value}
+              className={`rounded-full border px-3 py-1 font-mono text-xs transition-colors ${
+                filter === item.value
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border text-muted-foreground hover:border-primary hover:text-primary"
+              }`}
             >
-              <div className="relative overflow-hidden bg-card border border-border rounded-xl p-6 shadow-card hover:shadow-elegant transition-all duration-300 [transform-style:preserve-3d] group-hover:border-primary/40">
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/0 via-primary/0 to-primary/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex-1 [transform:translateZ(18px)]">
-                    <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground mb-4 whitespace-pre-line">
-                      {project.description}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap gap-2 mb-4 [transform:translateZ(12px)]">
-                  {project.stack.map((tech) => (
-                    <Badge
-                      key={tech}
-                      variant="secondary"
-                      className="bg-muted text-muted-foreground"
-                    >
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
-
-                {project.referent && (
-                  <div className="mb-4 p-3 bg-muted/50 rounded-lg border border-border [transform:translateZ(10px)]">
-                    <p className="text-sm text-muted-foreground">
-                      <span className="font-medium text-foreground">Référent :</span> {project.referent}
-                    </p>
-                  </div>
-                )}
-
-                <div className="flex items-center justify-between pt-4 border-t border-border [transform:translateZ(14px)]">
-                  <span className="text-sm text-muted-foreground">
-                    {project.year}
-                  </span>
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors text-right"
-                  >
-                    <Github className="h-4 w-4" />
-                    Voir sur GitHub
-                  </a>
-                </div>
-                <div className="absolute inset-x-4 bottom-4 translate-y-4 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-primary/30 bg-background/90 px-3 py-2 text-sm font-medium text-primary shadow-card backdrop-blur-md hover:bg-primary hover:text-primary-foreground"
-                  >
-                    <Github className="h-4 w-4" />
-                    Code source
-                  </a>
-                </div>
-              </div>
-            </motion.div>
+              {item.label}
+            </button>
           ))}
         </div>
+
+        {featured.map((project) => (
+          <FeaturedProject key={project.id} project={project} />
+        ))}
+
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {others.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
+
+        {featured.length + others.length === 0 && (
+          <p className="text-center text-muted-foreground">Aucun projet dans cette catégorie pour l'instant.</p>
+        )}
       </div>
     </section>
   );

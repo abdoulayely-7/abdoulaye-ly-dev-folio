@@ -1,0 +1,302 @@
+% CV Abdoulaye Ly — Développeur Full Stack / DevOps
+% Compilation : pdflatex (Overleaf : compilateur pdfLaTeX, TeX Live 2023 ou plus récent)
+\documentclass[10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper, top=1.6cm, bottom=1.6cm, left=1.8cm, right=1.8cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{fontawesome5}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------------------
+% Couleurs
+% ---------------------------------------------------------------------------
+\definecolor{cvgreen}{HTML}{047857}
+\definecolor{cvtext}{HTML}{1F2937}
+\definecolor{cvmuted}{HTML}{6B7280}
+
+\hypersetup{colorlinks=true, urlcolor=cvgreen, linkcolor=cvgreen,
+  pdftitle={CV Abdoulaye Ly}, pdfauthor={Abdoulaye Ly}}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.12}
+\color{cvtext}
+
+% ---------------------------------------------------------------------------
+% Macros
+% ---------------------------------------------------------------------------
+
+% Titre de section : bandeau vert
+\newcommand{\cvsection}[1]{%
+  \vspace{16pt}\needspace{8\baselineskip}%
+  \begin{tcolorbox}[colback=cvgreen, colframe=cvgreen, arc=2pt,
+      boxsep=0pt, left=0pt, right=0pt, top=4pt, bottom=4pt, halign=center]
+    \color{white}\large\bfseries #1
+  \end{tcolorbox}%
+  \vspace{10pt}%
+}
+
+% Badge de compétence
+\newtcbox{\skill}{on line, colframe=cvgreen, colback=cvgreen!7, boxrule=0.5pt,
+  arc=2pt, boxsep=0pt, left=4pt, right=4pt, top=2.5pt, bottom=2.5pt,
+  fontupper=\small\bfseries}
+
+% Groupe de compétences
+\newcommand{\skillgroup}[2]{%
+  {\bfseries #1}\par\nobreak\vspace{2pt}%
+  {\raggedright\setlength{\baselineskip}{19pt}#2\par}\vspace{11pt}%
+}
+
+% Entrée (expérience / projet)
+% #1 intitulé, #2 date, #3 structure, #4 technologies, #5 description
+\newcommand{\cventry}[5]{%
+  \vspace{14pt}\needspace{7\baselineskip}%
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    {\bfseries\large #1} & {\itshape\color{cvmuted} #2} \\
+  \end{tabularx}\par\vspace{1pt}
+  {\bfseries\color{cvgreen} #3}\par
+  \if\relax\detokenize{#4}\relax\else\vspace{2pt}{\small\bfseries\color{cvmuted} #4}\par\fi
+  \vspace{4pt}#5\par
+}
+
+% Sous-entrée (projet réalisé au sein d'une expérience)
+\newcommand{\cvsubentry}[4]{%
+  \vspace{11pt}\needspace{6\baselineskip}%
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    {\bfseries #1} & {\itshape\color{cvmuted} #2} \\
+  \end{tabularx}\par\vspace{1pt}
+  {\small\bfseries\color{cvmuted} #3}\par
+  \vspace{3pt}#4\par
+}
+
+\newenvironment{cvitems}{%
+  \begin{itemize}[label=--, leftmargin=12pt, itemsep=3pt, topsep=5pt, parsep=0pt]%
+}{\end{itemize}}
+
+\newcommand{\sep}{\enspace$\bullet$\enspace}
+
+% ---------------------------------------------------------------------------
+\begin{document}
+
+% En-tête vert pleine largeur
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[cvgreen] (current page.north west) rectangle ([yshift=-3.1cm]current page.north east);
+  \node[anchor=north, text=white, font=\fontsize{26}{30}\selectfont\bfseries]
+    at ([yshift=-0.75cm]current page.north) {Abdoulaye Ly};
+  \node[anchor=north, text=white, font=\Large]
+    at ([yshift=-1.9cm]current page.north) {Développeur Full Stack / DevOps};
+\end{tikzpicture}
+
+\vspace*{1.5cm}
+
+\begin{center}
+  \faPhone\ +221 77 379 53 83 / +221 77 954 45 08 \qquad
+  \faEnvelope\ \href{mailto:lydevtech@gmail.com}{lydevtech@gmail.com}\\[5pt]
+  \faMapMarker\ Dakar, Sénégal \qquad
+  \faGlobe\ \href{https://abdoulaye-ly-dev-folio.vercel.app}{Portfolio} \qquad
+  \faGithub\ \href{https://github.com/abdoulayely-7}{abdoulayely-7} \qquad
+  \faLinkedin\ \href{https://www.linkedin.com/in/abdoulaye-ly-b53884229/}{LinkedIn}
+\end{center}
+
+% ---------------------------------------------------------------------------
+\cvsection{PROFIL PROFESSIONNEL}
+
+Développeur Full Stack orienté architecture logicielle, DevOps et Cloud, je conçois des
+applications web et mobiles performantes, évolutives et maintenables. J'interviens sur
+l'ensemble du cycle de développement, de la conception de l'architecture jusqu'au déploiement
+automatisé des applications. J'accorde une attention particulière à la qualité du code, à la
+sécurité des API, à la maintenabilité et à l'expérience utilisateur.
+
+% ---------------------------------------------------------------------------
+\cvsection{COMPÉTENCES TECHNIQUES}
+
+\skillgroup{Développement Backend}{%
+  \skill{Spring Boot} \skill{Java} \skill{Node.js} \skill{Express.js} \skill{NestJS}
+  \skill{Laravel} \skill{Python}}
+
+\skillgroup{Développement Frontend \& Mobile}{%
+  \skill{TypeScript} \skill{JavaScript} \skill{Next.js} \skill{React} \skill{Angular}
+  \skill{Vue.js} \skill{Flutter} \skill{PWA}}
+
+\skillgroup{DevOps \& Cloud}{%
+  \skill{Docker} \skill{Kubernetes} \skill{Terraform} \skill{Ansible} \skill{Jenkins}
+  \skill{Traefik} \skill{GitHub Actions} \skill{AWS} \skill{Microsoft Azure}}
+
+\skillgroup{Observabilité \& Qualité}{%
+  \skill{SonarQube} \skill{Prometheus} \skill{Grafana} \skill{Loki} \skill{Sentry}
+  \skill{Playwright} \skill{Testcontainers}}
+
+\skillgroup{Bases de données \& ORM}{%
+  \skill{PostgreSQL} \skill{MySQL} \skill{MongoDB} \skill{Supabase} \skill{Drizzle ORM}
+  \skill{Prisma} \skill{Firebase}}
+
+\skillgroup{API \& Sécurité}{%
+  \skill{REST API} \skill{GraphQL} \skill{WebSocket} \skill{JWT} \skill{OAuth 2.0}
+  \skill{RBAC} \skill{Swagger / OpenAPI}}
+
+\skillgroup{Architecture}{%
+  \skill{Clean Architecture} \skill{Hexagonal Architecture} \skill{Architecture Modulaire}
+  \skill{Monorepo (Turborepo)} \skill{DDD} \skill{Multi-Tenant SaaS} \skill{TDD}}
+
+Approche orientée \textbf{maintenabilité}, \textbf{testabilité} et \textbf{scalabilité}, avec
+séparation claire des responsabilités et respect des principes \textbf{SOLID}.
+
+% ---------------------------------------------------------------------------
+\cvsection{EXPÉRIENCES PROFESSIONNELLES}
+
+\cventry{Développeur Full Stack (Stage)}{2026 -- 8 mois}{Sonatel}{}{%
+  Développement de mini applications intégrées à la plateforme \textbf{Max it} avec
+  l'écosystème \textbf{Tencent Cloud Mini Program}, avec intégration de services métiers via
+  API REST.}
+\begin{cvitems}
+  \item Développement et maintenance de mini applications destinées à la plateforme \textbf{Max it}.
+  \item Conception d'interfaces responsives selon les standards Tencent Cloud Mini Program.
+  \item Intégration et consommation d'API REST pour l'accès aux services métiers.
+  \item Participation aux revues de code, aux corrections d'anomalies et aux évolutions des
+        mini applications.
+\end{cvitems}
+
+\cventry{Développeur Full Stack (Stage remote)}{2026 -- 3 mois}{AfriAI Solutions}%
+{Next.js \sep TypeScript \sep Supabase \sep PostgreSQL \sep Drizzle ORM \sep PWA \sep Turborepo \sep Zod}{%
+  Au sein d'une équipe agile, participation au développement du MVP d'\textbf{AfriSE}, un
+  Système Intégré de Suivi-Évaluation (SISE) multi-tenant et modulaire destiné aux
+  organisations et bailleurs.}
+\begin{cvitems}
+  \item \textbf{Collecte terrain hors ligne (PWA)} : architecture \emph{offline-first} avec
+        \textbf{IndexedDB}, file d'attente locale (outbox) et synchronisation par lot avec
+        résolution des conflits.
+  \item \textbf{Moteur de formulaires dynamiques} : module réutilisable avec validation stricte
+        via \textbf{Zod} et téléversement de justificatifs.
+  \item \textbf{Assurance qualité des données} : moteur de règles de contrôle (cohérence
+        inter-champs, complétude et détection des doublons).
+  \item \textbf{Indicateurs de performance} : module de suivi des indicateurs (fiches PIRS),
+        baselines, cibles périodiques et seuils d'alerte.
+  \item \textbf{Socle technique} : monorepo \textbf{Turborepo}, modélisation de la base avec
+        \textbf{Drizzle ORM} et \textbf{Supabase (PostgreSQL)}.
+\end{cvitems}
+
+\cventry{Développeur Full Stack}{Fév. 2025 -- Déc. 2025}{Orange Digital Center}{}{%
+  Conception et livraison d'applications web et mobiles complètes, de l'architecture au
+  déploiement automatisé.}
+
+\cvsubentry{MediBook --- Plateforme SaaS de gestion des rendez-vous médicaux}{2025}%
+{Spring Boot \sep React \sep PostgreSQL \sep Flutter \sep Docker \sep Jenkins \sep Terraform \sep Azure}{%
+  Plateforme SaaS multi-tenant automatisant la gestion des rendez-vous et des plannings de
+  plusieurs cabinets médicaux. \faGlobe\ \href{https://medibook-web-front.azurewebsites.net/}{Voir le site}}
+\begin{cvitems}
+  \item Architecture \textbf{SaaS multi-tenant} assurant l'isolation des données de chaque cabinet.
+  \item \textbf{Gestion des rôles et des accès} : Super Admin, Admin Cabinet, Secrétaires,
+        Médecins et Patients.
+  \item \textbf{Moteur de planification} générant les créneaux à partir des horaires récurrents
+        et des exceptions de planning.
+  \item Application Web pour le personnel médical et \textbf{application mobile Flutter (GetX)}
+        pour les patients ; notifications via \textbf{Firebase Cloud Messaging} et \textbf{Brevo}.
+  \item Industrialisation avec \textbf{Docker, Jenkins et Terraform}, déploiement sur
+        \textbf{Microsoft Azure} ; observabilité et qualité avec \textbf{Prometheus, Grafana,
+        SonarCloud et Trivy}.
+\end{cvitems}
+
+\cvsubentry{OM-Pay --- Solution de paiement mobile}{2025}%
+{Laravel \sep Flutter \sep MongoDB \sep Jenkins \sep Docker \sep AWS S3 \sep Swagger}{%
+  API REST sécurisée et application mobile Flutter de paiement mobile.}
+\begin{cvitems}
+  \item Authentification multi-rôles (Client, Distributeur, Admin) via \textbf{Laravel Passport}.
+  \item Dépôts, retraits, transferts P2P et paiements marchands avec codes uniques ; QR codes
+        sécurisés stockés sur \textbf{AWS S3}.
+  \item Application \textbf{Flutter} : solde, historique des transactions et opérations de paiement.
+  \item CI/CD \textbf{Jenkins}, conteneurisation Docker, déploiement sur Render ; documentation
+        \textbf{Swagger / OpenAPI}, Rate Limiting et Audit Trails.
+\end{cvitems}
+
+\cvsubentry{Fotol Jay --- Marketplace photographique authentifiée}{2025}%
+{Node.js \sep TypeScript \sep Angular \sep Prisma \sep MySQL \sep Docker \sep Jenkins}{%
+  Plateforme e-commerce garantissant l'authenticité des produits via photos personnelles
+  obligatoires du vendeur.}
+\begin{cvitems}
+  \item Architecture Full Stack TypeScript avec validation Zod ; modération manuelle
+        pré-publication.
+  \item Gestion des stocks, catégories, utilisateurs et rôles (Admin, Modérateur, Vendeur) ;
+        images via \textbf{Cloudinary}.
+  \item Authentification JWT et déploiement backend via pipeline CI/CD Jenkins avec Docker.
+\end{cvitems}
+
+\cvsubentry{Gestion des salaires multi-entreprises}{2025}%
+{React \sep TypeScript \sep Node.js \sep Prisma \sep MySQL}{%
+  Solution \textbf{SaaS} d'automatisation de la paie et de suivi multi-entreprises.}
+\begin{cvitems}
+  \item Architecture multi-tenant et \textbf{RBAC} (Super Admin, Admin, Caissier, Vigile).
+  \item Cycle de paie automatisé (brouillon, approbation, clôture) et bulletins PDF ; module de
+        pointage et tableaux de bord par rôle.
+\end{cvitems}
+
+\cventry{Développeur Full Stack (Stage remote)}{2024 -- 6 mois}{INSERSITE (France)}%
+{Laravel \sep Angular \sep MySQL \sep JWT}{%
+  Plateforme web de gestion et de suivi des parcours de formation, avec gestion multi-rôles.}
+\begin{cvitems}
+  \item Conception d'API REST avec Laravel, authentification JWT et contrôle d'accès via middlewares.
+  \item Frontend Angular responsive avec tableaux de bord interactifs, FullCalendar et éditeur Quill.
+  \item Notifications automatiques et gestion robuste des erreurs.
+\end{cvitems}
+
+% ---------------------------------------------------------------------------
+\cvsection{PROJETS}
+
+\cventry{Lynesty --- Tous vos liens au même endroit}%
+{2026}%
+{Projet personnel en production \textmd{--} \href{https://lynesty.com}{lynesty.com}}%
+{Spring Boot \sep Next.js \sep PostgreSQL \sep Docker \sep Ansible \sep Traefik \sep GitHub Actions}{%
+  Application SaaS grand public pour garder, organiser et partager ses liens (vidéos,
+  articles, recettes, bons plans), conçue et mise en production de bout en bout.}
+\begin{cvitems}
+  \item \textbf{API Spring Boot modulaire} sécurisée (\textbf{JWT}, \textbf{Google OAuth}),
+        migrations \textbf{Flyway} et tests d'intégration \textbf{Testcontainers}.
+  \item Récupération automatique des métadonnées, recherche instantanée, mode lecture,
+        lecture audio et détection des liens morts avec copie archivée.
+  \item Front \textbf{Next.js} testé avec \textbf{Playwright}, temps réel \textbf{WebSocket} et
+        \textbf{extension Chrome/Edge}.
+  \item \textbf{CI/CD GitHub Actions} et déploiement sans coupure sur VPS avec
+        \textbf{Ansible}, \textbf{Docker} et \textbf{Traefik}.
+  \item Supervision \textbf{Prometheus / Grafana / Loki}, alertes et sauvegardes chiffrées vers \textbf{Cloudflare R2}.
+\end{cvitems}
+
+\cventry{Déploiement Cloud AWS}{2026}{Projet académique DevOps}%
+{AWS \sep Terraform \sep Ansible \sep Docker \sep GitHub Actions \sep Nginx}{%
+  Déploiement automatisé et reproductible d'une application sur une infrastructure AWS en
+  trois couches.}
+\begin{cvitems}
+  \item Provisionnement avec \textbf{Terraform} : VPC, sous-réseaux public/privé, instances EC2 et
+        Security Groups ; isolation réseau \textbf{Front / Back / DB}.
+  \item Configuration des serveurs avec \textbf{Ansible} (playbooks idempotents) et
+        conteneurisation \textbf{Docker}.
+  \item Pipeline \textbf{GitHub Actions} : build, push et déploiement des images Docker.
+  \item \textbf{Nginx} en reverse proxy, HTTPS avec \textbf{Let's Encrypt / Certbot}.
+\end{cvitems}
+
+% ---------------------------------------------------------------------------
+\cvsection{FORMATION}
+
+\cventry{Master en Architecture Logicielle, Cloud \& DevOps}{2026 -- 2028 (en cours)}%
+{École Supérieure Professionnelle 221}{}{Dakar, Sénégal}
+
+\cventry{Licence en Génie Logiciel}{2021 -- 2024}%
+{Institut Supérieur d'Informatique (ISI)}{}{Dakar, Sénégal}
+
+% ---------------------------------------------------------------------------
+\cvsection{LANGUES}
+
+\skill{Français : Courant} \skill{Anglais : Intermédiaire}
+
+\vspace{8pt}
+{\itshape\color{cvmuted} Références disponibles sur demande.}
+
+\end{document}

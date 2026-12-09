@@ -1,3 +1,4 @@
+import { MotionConfig } from "framer-motion";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -11,6 +12,7 @@ import Footer from "@/components/Footer";
 
 const Index = () => {
   return (
+    <MotionConfig reducedMotion="user">
     <div className="relative min-h-screen bg-background overflow-hidden">
       <div className="relative z-10">
         <Navigation />
@@ -25,6 +27,7 @@ const Index = () => {
         <Footer />
       </div>
     </div>
+    </MotionConfig>
   );
 };
 
